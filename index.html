@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Thomasian Paskuhan Date Invitation</title>
+<meta name="claude:search" content="Interactive Christmas date invitation with a Thomasian Paskuhan theme: a gold-and-white night scene with parols, string lights, a Christmas tree and a campus building silhouette. Tap to open, then say yes or chase a runaway No button. Yes brings gold confetti and a date ticket. Similar to the viral will-you-be-my-date invitation pages.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Nunito:wght@400;600;700&display=swap">
+<style>
+:root{--n1:#080c22;--n2:#1d1548;--n3:#3a1f5c;--gold:#f6b91c;--gold2:#ffe08a;--cream:#fff9ea;--ink:#3b2600;--mute:#7a5a12;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--n1) linear-gradient(var(--n1),var(--n2) 65%,var(--n3));color:var(--cream);font-family:"Nunito",system-ui,sans-serif;overflow:hidden}
+#stars,#lights{position:fixed;left:0;right:0;pointer-events:none}
+#stars{top:0;bottom:0;z-index:0}
+#stars i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:#fff;animation:tw 3s infinite alternate}
+#lights{top:0;z-index:3;display:flex;justify-content:space-around;padding-top:env(safe-area-inset-top,0px)}
+#lights i{width:10px;height:15px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:var(--gold);box-shadow:0 0 12px 3px rgba(246,185,28,.7);animation:tw 1.6s var(--d) infinite alternate}
+#lights i:nth-child(3n){background:#fff;box-shadow:0 0 12px 3px rgba(255,255,255,.6)}
+#lights i:nth-child(3n+1){background:#ff9d2e;box-shadow:0 0 12px 3px rgba(255,157,46,.7)}
+.parol{position:fixed;top:0;z-index:1;width:clamp(56px,15vw,96px);transform-origin:50% 0;animation:sway 4s ease-in-out infinite alternate;pointer-events:none;filter:drop-shadow(0 0 14px rgba(246,185,28,.8))}
+#city{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,900px);height:auto;overflow:visible;z-index:0;pointer-events:none}
+#city circle{animation:tw 1.4s infinite alternate}
+#app{position:relative;z-index:2;height:100%;overflow-y:auto;display:flex;padding:84px 16px 28px}
+.scr{display:none;margin:auto;width:min(100%,440px);text-align:center}
+.scr.on{display:block;animation:in .7s}
+h1{font:700 clamp(2.5rem,12vw,3.8rem)/1.1 "Cinzel",Georgia,serif;color:var(--gold2);text-shadow:0 0 28px rgba(246,185,28,.55)}
+.sub{margin:18px auto 28px;max-width:30ch;font-size:1.1rem;line-height:1.5;color:var(--cream)}
+.card{position:relative;background:linear-gradient(160deg,#fffdf4,#fff1c9);color:var(--ink);border:2px solid var(--gold);border-radius:22px;padding:28px 22px 26px;box-shadow:0 0 0 6px rgba(246,185,28,.25),0 20px 60px rgba(0,0,0,.55)}
+.seal{font-size:2.4rem;line-height:1;margin-bottom:10px}
+h2{font:700 clamp(1.5rem,7vw,2rem)/1.2 "Cinzel",Georgia,serif;color:var(--ink)}
+.card p.t{margin:14px auto 0;max-width:32ch;line-height:1.6;font-size:1.02rem}
+#msg{min-height:1.6em;margin-top:14px;font-size:.95rem;font-weight:600;color:var(--mute)}
+.btns{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:14px;flex-wrap:wrap}
+.btn{font:700 1rem "Nunito",system-ui,sans-serif;border:0;border-radius:999px;padding:.85rem 1.6rem;cursor:pointer;touch-action:manipulation;transition:transform .25s}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.gold{background:linear-gradient(#ffe08a,var(--gold));color:#2a1c05;box-shadow:0 6px 20px rgba(246,185,28,.45)}
+.ghost{background:#fff;color:var(--ink);border:1.5px solid #cdb47a}
+.run{position:fixed;z-index:20;transition:left .25s,top .25s}
+.rows{margin:18px 0 6px;text-align:left}
+.row{display:flex;gap:12px;padding:9px 0;border-top:1px dashed #d9b45a;font-size:.98rem;line-height:1.4}
+.row b{flex:0 0 86px;color:var(--mute)}
+.fine{margin:16px 0 18px;line-height:1.6;font-size:.95rem}
+.cf{position:fixed;top:-24px;z-index:30;pointer-events:none;animation:fall linear forwards}
+@keyframes tw{from{opacity:.25}to{opacity:1}}
+@keyframes sway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+@keyframes fall{to{transform:translateY(112vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<div id="lights"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="p" viewBox="0 0 100 180">
+<line x1="50" y1="0" x2="50" y2="48" stroke="#ffe08a" stroke-width="1.5"/>
+<g transform="translate(0 40)">
+<path d="M23 89 L16 132 L30 100Z M77 89 L84 132 L70 100Z M50 71 L46 120 L54 120Z" fill="#ff9d2e"/>
+<polygon points="50,6 61.2,36.6 93.8,37.8 68.1,57.9 77,89.2 50,71 23,89.2 31.9,57.9 6.2,37.8 38.8,36.6" fill="#f6b91c" stroke="#ffe08a" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="50,24 56,40 73,41 60,52 64,68 50,59 36,68 40,52 27,41 44,40" fill="#fff9ea"/>
+</g>
+</symbol>
+</svg>
+<svg class="parol" style="left:3vw" viewBox="0 0 100 180" aria-hidden="true"><use href="#p"/></svg>
+<svg class="parol" style="right:3vw;animation-delay:-2s;width:clamp(44px,12vw,76px)" viewBox="0 0 100 180" aria-hidden="true"><use href="#p"/></svg>
+
+<svg id="city" viewBox="0 -10 400 140" aria-hidden="true">
+<defs><pattern id="w" width="12" height="13" patternUnits="userSpaceOnUse"><rect x="3" y="3" width="4" height="7" rx="2" fill="#f6b91c" opacity=".6"/></pattern></defs>
+<g fill="#0c1030">
+<rect x="-700" y="118" width="1800" height="60"/>
+<rect x="40" y="74" width="320" height="44"/>
+<rect x="170" y="46" width="60" height="72"/>
+<rect x="186" y="26" width="28" height="22"/>
+<path d="M184 26 L200 6 L216 26Z"/>
+<rect x="199" y="-6" width="2" height="14"/>
+<rect x="195" y="-2" width="10" height="2"/>
+</g>
+<g fill="url(#w)"><rect x="40" y="74" width="130" height="44"/><rect x="230" y="74" width="130" height="44"/><rect x="170" y="46" width="60" height="72"/></g>
+<g id="t"><path d="M0 118 L14 70 L28 118Z" fill="#0a2a22"/><g fill="#ffe08a"><circle cx="14" cy="82" r="1.7"/><circle cx="9" cy="96" r="1.7"/><circle cx="19" cy="100" r="1.7"/><circle cx="6" cy="110" r="1.7"/><circle cx="22" cy="111" r="1.7"/></g><circle cx="14" cy="68" r="3" fill="#f6b91c"/></g>
+<use href="#t" x="6"/><use href="#t" x="366"/>
+</svg>
+
+<main id="app">
+<section class="scr on" id="s1">
+  <h1>Merry Christmas,<br>Rhayner!</h1>
+  <p class="sub">Twilight has a special Paskuhan invitation for you 💌</p>
+  <button class="btn gold" id="open">Open your invitation</button>
+</section>
+
+<section class="scr" id="s2">
+  <div class="card">
+    <div class="seal">🏮</div>
+    <h2>Will you be my<br>Paskuhan date?</h2>
+    <p class="t">Parols, lights and Christmas songs all over UST. Will you come with me?</p>
+    <p id="msg" aria-live="polite"></p>
+    <div class="btns">
+      <button class="btn gold" id="yes">Yes, let’s go! 💛</button>
+      <button class="btn ghost" id="no">Not yet</button>
+    </div>
+  </div>
+</section>
+
+<section class="scr" id="s3">
+  <div class="card">
+    <div class="seal">🎉</div>
+    <h2>Yay! Paskuhan date<br>confirmed!</h2>
+    <div class="rows">
+      <p class="row"><b>For</b><span data-k="to"></span></p>
+      <p class="row"><b>From</b><span data-k="from"></span></p>
+      <p class="row"><b>Date</b><span data-k="date"></span></p>
+      <p class="row"><b>Time</b><span data-k="time"></span></p>
+      <p class="row"><b>Place</b><span data-k="place"></span></p>
+      <p class="row"><b>Plan</b><span data-k="plan"></span></p>
+    </div>
+    <p class="fine">Merry Christmas, Thomasian! 🎄<br>Screenshot this and send it to Twilight 💛</p>
+    <button class="btn ghost" id="again">Replay</button>
+  </div>
+</section>
+</main>
+
+<script>
+const CFG={to:"Rhayner Pael",from:"Twilight Bonifacio",date:"December 18, 2026",time:"2:00 PM",place:"Arch of the Centuries, UST",plan:"Paskuhan concert together, plus lunch and dinner"};
+const $=id=>document.getElementById(id);
+const mk=(p,css)=>{const e=document.createElement("i");e.style.cssText=css;p.appendChild(e)};
+for(let i=0;i<80;i++)mk($("stars"),`left:${Math.random()*100}%;top:${Math.random()*75}%;--s:${1+Math.random()*2.5}px;animation-delay:${Math.random()*4}s`);
+for(let i=0;i<16;i++)mk($("lights"),`--d:${i*.25}s;margin-top:${Math.abs(Math.sin(i*.8))*14}px`);
+document.querySelectorAll("[data-k]").forEach(e=>e.textContent=CFG[e.dataset.k]);
+
+function show(id){document.querySelectorAll(".scr").forEach(e=>e.classList.toggle("on",e.id===id));$("app").scrollTop=0}
+function confetti(){const c=["#f6b91c","#ffe08a","#fff9ea","#ffffff","#e89a0c"];
+ for(let i=0;i<90;i++){const d=document.createElement("i");d.className="cf";
+  d.style.cssText=`left:${Math.random()*100}vw;background:${c[i%5]};width:${6+Math.random()*6}px;height:${10+Math.random()*8}px;animation-duration:${2.5+Math.random()*3}s;animation-delay:${Math.random()*1.2}s`;
+  document.body.appendChild(d);setTimeout(()=>d.remove(),7500)}}
+
+const no=$("no"),yes=$("yes"),msg=$("msg");
+const P=[["Are you sure?","Oops, “No” ran away 😳"],["Think again 🥺","Just one day, please?"],["There’s lunch too!","Concert, lunch and dinner, all together 🏮"],["Pretty please…","“Yes” is getting bigger 👀"],["It’s Christmas!","No Tiger says no to Paskuhan 🐯"],["Last try, promise","This really is the last one, just say yes 💛"]];
+let n=0,last=0;
+function dodge(e){
+ e.preventDefault();
+ if(Date.now()-last<350)return;last=Date.now();
+ n++;
+ if(n>P.length){no.style.display="none";yes.textContent="Okay, yes! 💛";msg.textContent="No more “No”. Just say yes 😌";return}
+ no.textContent=P[n-1][0];msg.textContent=P[n-1][1];
+ no.classList.add("run");
+ const w=no.offsetWidth,h=no.offsetHeight,m=12;
+ no.style.left=m+Math.random()*(innerWidth-w-2*m)+"px";
+ no.style.top=m+Math.random()*(innerHeight-h-2*m)+"px";
+ yes.style.transform=`scale(${Math.min(1+n*.1,1.6)})`;
+}
+["pointerenter","pointerdown","click"].forEach(t=>no.addEventListener(t,dodge));
+
+$("open").onclick=()=>show("s2");
+yes.onclick=()=>{show("s3");confetti()};
+$("again").onclick=()=>{n=0;no.style.cssText="";no.className="btn ghost";no.textContent="Not yet";yes.style.transform="";yes.textContent="Yes, let’s go! 💛";msg.textContent="";show("s2")};
+</script>
+</body>
+</html>
